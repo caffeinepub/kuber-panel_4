@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Kuber Panel admin dashboard project. Requires consistent logo across login and dashboard screens, fix for user Gmail ID not showing in admin panel, and fix for admin-generated activation codes not activating user accounts.",
+  "architectural_notes": [
+    "Consistent Kuber Panel logo must appear on all screens (login, dashboard, etc.)",
+    "Admin panel must display user Gmail IDs",
+    "Admin-generated activation codes must correctly activate user accounts"
+  ],
+  "known_issues": [
+    "User Gmail ID not showing in admin panel",
+    "Admin-generated activation codes not activating user accounts"
+  ],
+  "isFixRequest": true,
+  "existing_features": [],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Display the same Kuber Panel logo consistently across all screens — SplashScreen, LoginPage, UserDashboard, and AdminDashboard — so that every page uses the identical logo asset (the one already placed in BrandedHeader.tsx and SplashScreen.tsx) with no variation.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Fix the AdminDashboard Users tab so that each registered user's email address (Gmail ID) is correctly read from the stored user data and displayed in the users list table.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Fix the activation code flow so that when an admin generates an activation code in the AdminDashboard and a user submits that code on the ActivationPage, the user's account is correctly marked as activated. Ensure the code comparison logic in auth.ts (or wherever activation is validated) properly matches the admin-generated code against the user-submitted code, and that the user's activation status is updated and persisted after a successful match.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Kuber Panel",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

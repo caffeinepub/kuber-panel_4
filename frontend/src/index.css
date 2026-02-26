@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cinzel:wght@700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Kuber Panel — dark navy + gold theme (light mode = same dark theme) */
+    --background: 0.12 0.018 255;
+    --foreground: 0.95 0.01 255;
+
+    --card: 0.16 0.02 255;
+    --card-foreground: 0.95 0.01 255;
+
+    --popover: 0.18 0.022 255;
+    --popover-foreground: 0.95 0.01 255;
+
+    /* Gold primary */
+    --primary: 0.78 0.14 85;
+    --primary-foreground: 0.10 0.02 255;
+
+    --secondary: 0.20 0.025 255;
+    --secondary-foreground: 0.85 0.01 255;
+
+    --muted: 0.22 0.02 255;
+    --muted-foreground: 0.55 0.015 255;
+
+    --accent: 0.78 0.14 85;
+    --accent-foreground: 0.10 0.02 255;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.28 0.025 255;
+    --input: 0.22 0.02 255;
+    --ring: 0.78 0.14 85;
+
+    --chart-1: 0.78 0.14 85;
+    --chart-2: 0.60 0.18 162;
+    --chart-3: 0.55 0.20 264;
+    --chart-4: 0.65 0.22 30;
+    --chart-5: 0.70 0.18 140;
+
+    --sidebar: 0.14 0.02 255;
+    --sidebar-foreground: 0.90 0.01 255;
+    --sidebar-primary: 0.78 0.14 85;
+    --sidebar-primary-foreground: 0.10 0.02 255;
+    --sidebar-accent: 0.20 0.025 255;
+    --sidebar-accent-foreground: 0.85 0.01 255;
+    --sidebar-border: 0.28 0.025 255;
+    --sidebar-ring: 0.78 0.14 85;
+  }
+
+  .dark {
+    --background: 0.10 0.018 255;
+    --foreground: 0.95 0.01 255;
+    --card: 0.14 0.02 255;
+    --card-foreground: 0.95 0.01 255;
+    --popover: 0.16 0.022 255;
+    --popover-foreground: 0.95 0.01 255;
+    --primary: 0.78 0.14 85;
+    --primary-foreground: 0.10 0.02 255;
+    --secondary: 0.18 0.025 255;
+    --secondary-foreground: 0.85 0.01 255;
+    --muted: 0.20 0.02 255;
+    --muted-foreground: 0.55 0.015 255;
+    --accent: 0.78 0.14 85;
+    --accent-foreground: 0.10 0.02 255;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.26 0.025 255;
+    --input: 0.20 0.02 255;
+    --ring: 0.78 0.14 85;
+    --sidebar: 0.12 0.02 255;
+    --sidebar-foreground: 0.90 0.01 255;
+    --sidebar-primary: 0.78 0.14 85;
+    --sidebar-primary-foreground: 0.10 0.02 255;
+    --sidebar-accent: 0.18 0.025 255;
+    --sidebar-accent-foreground: 0.85 0.01 255;
+    --sidebar-border: 0.26 0.025 255;
+    --sidebar-ring: 0.78 0.14 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .shadow-gold {
+    box-shadow: 0 0 20px oklch(0.78 0.14 85 / 0.25), 0 4px 12px oklch(0 0 0 / 0.4);
+  }
+
+  .font-display {
+    font-family: 'Cinzel', 'Georgia', serif;
+  }
+}

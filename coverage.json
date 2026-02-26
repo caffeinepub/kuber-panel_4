@@ -1,0 +1,55 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T10:40:56.364Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 0,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Display the same Kuber Panel logo consistently across all screens — SplashScreen, LoginPage, UserDashboard, and AdminDashboard — so that every page uses the identical logo asset (the one already placed in BrandedHeader.tsx and SplashScreen.tsx) with no variation.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/SplashScreen.tsx",
+          "frontend/src/pages/LoginPage.tsx",
+          "frontend/src/components/BrandedHeader.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Fix the AdminDashboard Users tab so that each registered user's email address (Gmail ID) is correctly read from the stored user data and displayed in the users list table.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Fix the activation code flow so that when an admin generates an activation code in the AdminDashboard and a user submits that code on the ActivationPage, the user's account is correctly marked as activated. Ensure the code comparison logic in auth.ts (or wherever activation is validated) properly matches the admin-generated code against the user-submitted code, and that the user's activation status is updated and persisted after a successful match.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/lib/auth.ts",
+          "frontend/src/pages/ActivationPage.tsx",
+          "frontend/src/pages/AdminDashboard.tsx"
+        ],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-implementation-plan.json",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

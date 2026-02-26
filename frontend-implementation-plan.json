@@ -1,0 +1,80 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix consistent logo, user Gmail display in admin, and activation code flow",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Display the same Kuber Panel logo consistently across all screens using the identical logo asset",
+      "acceptanceCriteria": [
+        "SplashScreen displays the Kuber Panel logo asset.",
+        "LoginPage displays the Kuber Panel logo asset.",
+        "UserDashboard (via BrandedHeader) displays the Kuber Panel logo asset.",
+        "AdminDashboard (via BrandedHeader) displays the Kuber Panel logo asset.",
+        "All screens reference the same single logo image file — no alternate or placeholder logos."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SplashScreen.tsx",
+          "operation": "modify",
+          "description": "Update the logo image source to use the workspace file path frontend/public/assets/generated/kuber-panel-logo.dim_512x512.png (the same asset used in BrandedHeader) instead of the current kuber-logo.dim_512x512.png. Ensure the img src attribute references this exact file."
+        },
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "modify",
+          "description": "Add the Kuber Panel logo at the top of the login form using the workspace file path frontend/public/assets/generated/kuber-panel-logo.dim_512x512.png. Insert an img element above the form header referencing this exact logo asset to maintain visual consistency with other pages."
+        },
+        {
+          "path": "frontend/src/components/BrandedHeader.tsx",
+          "operation": "modify",
+          "description": "Verify the logo image source is using the workspace file path frontend/public/assets/generated/kuber-panel-logo.dim_512x512.png. This file is already using the correct asset, but ensure no alternate logo paths are present and that the reference is consistent with other pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Fix the AdminDashboard Users tab to correctly display each registered user's email address",
+      "acceptanceCriteria": [
+        "The Users tab in AdminDashboard shows the email address for every registered user.",
+        "Email column is never blank or undefined for existing user records.",
+        "If a user registered with an email, that exact email string is displayed."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "modify",
+          "description": "In the Users tab table rendering logic, ensure the email column correctly reads and displays user.email from each user record in the users array. The current implementation may not be correctly accessing the email property from the UserRecord type. Update the table cell to display user.email directly without any conditional or placeholder logic that might hide it."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Fix the activation code flow so that admin-generated codes correctly activate user accounts when submitted",
+      "acceptanceCriteria": [
+        "Admin can generate an activation code for a specific user from the AdminDashboard Activation Codes tab.",
+        "User submits the code on ActivationPage and the system validates it against the admin-generated code.",
+        "On a valid code, the user's account status is set to activated and stored in localStorage.",
+        "ActivationPage shows a success/activated state after a correct code is submitted.",
+        "Invalid or mismatched codes show an appropriate error message.",
+        "After activation, the user can access activation-gated features in UserDashboard."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/auth.ts",
+          "operation": "modify",
+          "description": "Fix the submitActivationCode function to correctly validate the user-submitted code against the admin-generated activation code stored in localStorage. Ensure the comparison logic properly matches the submitted code string to the activationCode property of the current user's record. On successful match, update the user's activationStatus to 'confirmed' and persist the change to localStorage. On mismatch, throw an appropriate error message."
+        },
+        {
+          "path": "frontend/src/pages/ActivationPage.tsx",
+          "operation": "modify",
+          "description": "Update the activation form submission handler to correctly call the submitActivationCode function from auth.ts with the user-entered code. Ensure the page displays a clear success state when activation succeeds, showing that the account is now active. Display specific error messages when the code is invalid or mismatched. After successful activation, provide a navigation option to the UserDashboard."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "modify",
+          "description": "In the Activation Codes tab, verify the generateActivationCode function correctly stores the generated code with the selected user's record in localStorage. Ensure the admin can see which user each activation code is assigned to and that the code is properly associated with the user's activationCode property for later validation."
+        }
+      ]
+    }
+  ]
+}

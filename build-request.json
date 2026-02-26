@@ -1,0 +1,82 @@
+{
+  "kind": "build_request",
+  "title": "Fix consistent logo, user Gmail display in admin, and activation code flow",
+  "projectName": "Kuber Panel",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Display the same Kuber Panel logo consistently across all screens — SplashScreen, LoginPage, UserDashboard, and AdminDashboard — so that every page uses the identical logo asset (the one already placed in BrandedHeader.tsx and SplashScreen.tsx) with no variation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Sabme kuber panel ka hi logo chahiye alag alag nahi sab me sem chahiye login me dashbord me"
+        ]
+      },
+      "acceptanceCriteria": [
+        "SplashScreen displays the Kuber Panel logo asset.",
+        "LoginPage displays the Kuber Panel logo asset.",
+        "UserDashboard (via BrandedHeader) displays the Kuber Panel logo asset.",
+        "AdminDashboard (via BrandedHeader) displays the Kuber Panel logo asset.",
+        "All screens reference the same single logo image file — no alternate or placeholder logos."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Fix the AdminDashboard Users tab so that each registered user's email address (Gmail ID) is correctly read from the stored user data and displayed in the users list table.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "user ka Gmail id mere Admin panel me show nahi ho raha wo thik karke do"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The Users tab in AdminDashboard shows the email address for every registered user.",
+        "Email column is never blank or undefined for existing user records.",
+        "If a user registered with an email, that exact email string is displayed."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Fix the activation code flow so that when an admin generates an activation code in the AdminDashboard and a user submits that code on the ActivationPage, the user's account is correctly marked as activated. Ensure the code comparison logic in auth.ts (or wherever activation is validated) properly matches the admin-generated code against the user-submitted code, and that the user's activation status is updated and persisted after a successful match.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "admin ki taraf se generated kiya gaya activation code se user ka activation nahi ho raha he wo thik krke do"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can generate an activation code for a specific user from the AdminDashboard Activation Codes tab.",
+        "User submits the code on ActivationPage and the system validates it against the admin-generated code.",
+        "On a valid code, the user's account status is set to activated and stored in localStorage.",
+        "ActivationPage shows a success/activated state after a correct code is submitted.",
+        "Invalid or mismatched codes show an appropriate error message.",
+        "After activation, the user can access activation-gated features in UserDashboard."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui.",
+    "All authentication and activation state must continue to use localStorage via frontend/src/lib/auth.ts.",
+    "Do not change the backend schema or add new backend endpoints — all fixes are frontend-only."
+  ],
+  "nonGoals": [
+    "Redesigning the UI layout or color theme.",
+    "Adding new admin features beyond fixing existing activation code and user display bugs.",
+    "Migrating authentication to a backend or external service.",
+    "Changing the logo asset itself — only ensure consistent usage of the existing asset."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
